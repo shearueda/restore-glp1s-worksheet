@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore GLP-1s Webinar: Advocate Worksheet</title>
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #5b6478;
+    --line: #d9dee8;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --accent: #0f6e6a;
+    --accent-dark: #0a524f;
+    --accent-soft: #e4f2f1;
+    --error: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 40px 20px 32px;
+  }
+  header .wrap, main { max-width: 760px; margin: 0 auto; }
+  header h1 { margin: 0 0 8px; font-size: 1.9rem; line-height: 1.2; }
+  header p { margin: 0; opacity: 0.92; }
+  main { padding: 24px 20px 64px; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .part {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .intro { color: var(--muted); margin: 0 0 18px; }
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  label, .label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.93rem; }
+  .req { color: var(--error); }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+  }
+  textarea { min-height: 84px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .checks label {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-weight: 400; padding: 8px 0; margin: 0;
+    border-bottom: 1px solid #eef1f6;
+  }
+  .checks label:last-of-type { border-bottom: none; }
+  .checks input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+  .rows .row {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .row-title { font-weight: 600; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  .remove {
+    position: absolute; top: 10px; right: 10px;
+    background: none; border: none; color: var(--muted);
+    font: inherit; font-size: 0.88rem; cursor: pointer; text-decoration: underline;
+  }
+  .add {
+    background: none; border: 1px dashed var(--accent); color: var(--accent);
+    font: inherit; font-weight: 600; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  }
+  .add:hover { background: var(--accent-soft); }
+  .submit-bar { text-align: center; }
+  button[type=submit] {
+    background: var(--accent); color: #fff; border: none;
+    font: inherit; font-size: 1.05rem; font-weight: 700;
+    padding: 14px 36px; border-radius: 10px; cursor: pointer;
+  }
+  button[type=submit]:hover { background: var(--accent-dark); }
+  button[type=submit]:disabled { opacity: 0.6; cursor: wait; }
+  .status { margin-top: 14px; min-height: 1.5em; }
+  .status.error { color: var(--error); font-weight: 600; }
+  .saved-note { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 8px; }
+  .thanks { text-align: center; padding: 48px 24px; }
+  .thanks h2 { font-size: 1.6rem; margin-bottom: 10px; }
+  .hidden { display: none; }
+  @media (max-width: 560px) {
+    .grid2 { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.5rem; }
+    section { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Restore GLP-1s Webinar: Advocate Worksheet</h1>
+    <p>Take notes during the Campaign &amp; Lobby Day Context talk, then build on them in the Interactive Action section of the meeting. There are no wrong answers. Short notes and bullet points are fine.</p>
+  </div>
+</header>
+
+<main>
+<form id="worksheet" novalidate>
+
+  <section>
+    <span class="part">About you</span>
+    <h2>Your contact info</h2>
+    <p class="intro">So we can follow up with you about Lobby Day.</p>
+    <div class="grid2">
+      <div class="field">
+        <label for="name">Name <span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="location">City or county in California</label>
+        <input type="text" id="location" name="location">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Part 1</span>
+    <h2>Campaign and Lobby Day context</h2>
+    <div class="field">
+      <label for="q_why_lobby_day">Q1: Why Lobby Day?
+        <span class="hint">What can we accomplish face to face in Sacramento that we can't from home?</span></label>
+      <textarea id="q_why_lobby_day" name="q_why_lobby_day"></textarea>
+    </div>
+    <div class="field">
+      <label for="q_why_now">Q2: Why now?
+        <span class="hint">What makes this the moment to act?</span></label>
+      <textarea id="q_why_now" name="q_why_now"></textarea>
+    </div>
+    <div class="field">
+      <label for="q_why_us">Q3: Why us?
+        <span class="hint">Why do patients, families, and allies need to be the ones in the room?</span></label>
+      <textarea id="q_why_us" name="q_why_us"></textarea>
+    </div>
+    <div class="field">
+      <label for="q_stuck_with_me">One thing I heard that surprised me or stuck with me</label>
+      <textarea id="q_stuck_with_me" name="q_stuck_with_me"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Part 2 · Optional</span>
+    <h2>Meet your fellow advocates</h2>
+    <div class="rows" id="advocates"></div>
+    <button type="button" class="add" data-add="advocates">+ Add another advocate</button>
+  </section>
+
+  <section>
+    <span class="part">Part 3</span>
+    <h2>My why</h2>
+    <div class="field">
+      <label for="why_affect">How did the Medi-Cal coverage cut affect me, my family, or my community?</label>
+      <textarea id="why_affect" name="why_affect"></textarea>
+    </div>
+    <div class="field">
+      <label for="why_possible">What does GLP-1 treatment make possible in my life, or in the life of someone I care about?</label>
+      <textarea id="why_possible" name="why_possible"></textarea>
+    </div>
+    <div class="field">
+      <label for="why_join">Why do I want to be part of this campaign?</label>
+      <textarea id="why_join" name="why_join"></textarea>
+    </div>
+    <div class="field">
+      <label for="why_30_seconds">If I had 30 seconds with a legislator, I would tell them:</label>
+      <textarea id="why_30_seconds" name="why_30_seconds"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Part 4</span>
+    <h2>What success looks like</h2>
+    <div class="field">
+      <label for="success_changes">If this campaign wins, what changes for Californians on Medi-Cal?</label>
+      <textarea id="success_changes" name="success_changes"></textarea>
+    </div>
+    <div class="field">
+      <label for="success_lobby_day">What would a successful Lobby Day on February 10 look like?</label>
+      <textarea id="success_lobby_day" name="success_lobby_day"></textarea>
+    </div>
+    <div class="field">
+      <label for="success_worth_it">What would make me feel this campaign was worth my time, win or lose?</label>
+      <textarea id="success_worth_it" name="success_worth_it"></textarea>
+    </div>
+    <div class="field">
+      <label for="success_obstacles">What could stop us from succeeding, and how can we get ahead of it?</label>
+      <textarea id="success_obstacles" name="success_obstacles"></textarea>
+    </div>
+    <div class="field">
+      <label for="success_definition">Our group's one-sentence definition of success:</label>
+      <input type="text" id="success_definition" name="success_definition">
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Part 5</span>
+    <h2>What I'm looking forward to at Lobby Day</h2>
+    <div class="field checks" id="activities">
+      <label><input type="checkbox" name="activities" value="Capitol tour"> Guided tour of the California State Capitol</label>
+      <label><input type="checkbox" name="activities" value="Legislative hearing or floor session"> Sitting in on a legislative hearing or floor session</label>
+      <label><input type="checkbox" name="activities" value="Speaking with reporters"> Speaking with reporters about why restoring GLP-1 coverage matters</label>
+      <label><input type="checkbox" name="activities" value="Social media"> Sharing my Lobby Day experience on social media</label>
+      <label><input type="checkbox" name="activities" value="Group photo"> Group photo on the Capitol steps</label>
+      <label><input type="checkbox" name="activities" value="Historic sites"> Visiting historic sites like Old Sacramento, Sutter's Fort, or the State Railroad Museum</label>
+      <label><input type="checkbox" name="activities" value="Advocate dinner or meetup"> Dinner or meetup with advocates from across California</label>
+    </div>
+    <div class="field">
+      <label for="activities_other">Other</label>
+      <input type="text" id="activities_other" name="activities_other">
+    </div>
+    <div class="field">
+      <label for="looking_forward">What I'm looking forward to most about Lobby Day</label>
+      <textarea id="looking_forward" name="looking_forward"></textarea>
+    </div>
+    <div class="field">
+      <label for="attendance_needs">Anything that would make it easier for me to attend
+        <span class="hint">Travel, accessibility, dietary needs, childcare</span></label>
+      <textarea id="attendance_needs" name="attendance_needs"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Part 6</span>
+    <h2>Looking ahead</h2>
+    <div class="rows" id="outreach"></div>
+    <button type="button" class="add" data-add="outreach">+ Add another contact</button>
+  </section>
+
+  <div class="submit-bar">
+    <button type="submit" id="submitBtn">Submit my worksheet</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="saved-note">Your answers are saved in this browser as you type, so you won't lose them if you close the tab.</p>
+  </div>
+
+</form>
+
+<section class="thanks hidden" id="thanks">
+  <h2>Thank you!</h2>
+  <p>Your worksheet was submitted. We'll be in touch about next steps before our December 15 meeting.</p>
+</section>
+</main>
+
+<script>
+// ===== Setup: paste your Google Apps Script web app URL between the quotes =====
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+// ==============================================================================
+
+const DRAFT_KEY = "restore-glp1s-worksheet-draft";
+
+const ROW_TYPES = {
+  advocates: {
+    title: "Advocate",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "where", label: "Where in CA" },
+      { key: "connection", label: "Their connection to GLP-1 coverage", wide: true },
+      { key: "contact", label: "Contact (optional)", wide: true }
+    ],
+    start: 3
+  },
+  outreach: {
+    title: "Contact",
+    fields: [
+      { key: "who", label: "Who (person or organization)", wide: true },
+      { key: "why", label: "Why they'd care", wide: true },
+      { key: "how", label: "How I'll reach them", wide: true }
+    ],
+    start: 5
+  }
+};
+
+function addRow(type, values) {
+  const cfg = ROW_TYPES[type];
+  const container = document.getElementById(type);
+  const index = container.children.length + 1;
+  const row = document.createElement("div");
+  row.className = "row";
+  const title = document.createElement("div");
+  title.className = "row-title";
+  title.textContent = cfg.title + " " + index;
+  row.appendChild(title);
+
+  const grid = document.createElement("div");
+  grid.className = "grid2";
+  cfg.fields.forEach(f => {
+    const wrap = document.createElement("div");
+    wrap.className = "field";
+    if (f.wide) wrap.style.gridColumn = "1 / -1";
+    const id = type + "_" + index + "_" + f.key + "_" + Math.random().toString(36).slice(2, 7);
+    const label = document.createElement("label");
+    label.htmlFor = id;
+    label.textContent = f.label;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = id;
+    input.dataset.rowKey = f.key;
+    if (values && values[f.key]) input.value = values[f.key];
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    grid.appendChild(wrap);
+  });
+  row.appendChild(grid);
+
+  if (index > 1) {
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "remove";
+    rm.textContent = "Remove";
+    rm.addEventListener("click", () => { row.remove(); renumber(type); saveDraft(); });
+    row.appendChild(rm);
+  }
+  container.appendChild(row);
+}
+
+function renumber(type) {
+  const cfg = ROW_TYPES[type];
+  [...document.getElementById(type).children].forEach((row, i) => {
+    row.querySelector(".row-title").textContent = cfg.title + " " + (i + 1);
+  });
+}
+
+function readRows(type) {
+  return [...document.getElementById(type).children].map(row => {
+    const obj = {};
+    row.querySelectorAll("input[data-row-key]").forEach(inp => { obj[inp.dataset.rowKey] = inp.value.trim(); });
+    return obj;
+  }).filter(obj => Object.values(obj).some(v => v));
+}
+
+// Turns repeatable rows into readable text for one spreadsheet cell.
+function rowsToText(type) {
+  const cfg = ROW_TYPES[type];
+  return readRows(type).map(obj =>
+    cfg.fields.map(f => obj[f.key] ? f.label + ": " + obj[f.key] : "").filter(Boolean).join(" | ")
+  ).join("\n");
+}
+
+function collect() {
+  const form = document.getElementById("worksheet");
+  const data = {};
+  form.querySelectorAll("input[name], textarea[name]").forEach(el => {
+    if (el.type === "checkbox") return;
+    data[el.name] = el.value.trim();
+  });
+  data.activities = [...form.querySelectorAll('input[name="activities"]:checked')].map(c => c.value).join(", ");
+  data.advocates = rowsToText("advocates");
+  data.outreach = rowsToText("outreach");
+  return data;
+}
+
+function saveDraft() {
+  try {
+    const form = document.getElementById("worksheet");
+    const draft = { fields: {}, checks: [], rows: { advocates: readRows("advocates"), outreach: readRows("outreach") } };
+    form.querySelectorAll("input[name], textarea[name]").forEach(el => {
+      if (el.type === "checkbox") { if (el.checked) draft.checks.push(el.value); }
+      else draft.fields[el.name] = el.value;
+    });
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch (e) { /* storage unavailable; ignore */ }
+}
+
+function loadDraft() {
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { draft = null; }
+  Object.keys(ROW_TYPES).forEach(type => {
+    const saved = draft && draft.rows && draft.rows[type] ? draft.rows[type] : [];
+    const count = Math.max(ROW_TYPES[type].start, saved.length);
+    for (let i = 0; i < count; i++) addRow(type, saved[i]);
+  });
+  if (!draft) return;
+  const form = document.getElementById("worksheet");
+  Object.entries(draft.fields || {}).forEach(([name, value]) => {
+    const el = form.querySelector('[name="' + name + '"]');
+    if (el) el.value = value;
+  });
+  (draft.checks || []).forEach(v => {
+    const el = form.querySelector('input[name="activities"][value="' + v + '"]');
+    if (el) el.checked = true;
+  });
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+}
+
+document.querySelectorAll("[data-add]").forEach(btn => {
+  btn.addEventListener("click", () => addRow(btn.dataset.add));
+});
+
+const formEl = document.getElementById("worksheet");
+formEl.addEventListener("input", saveDraft);
+formEl.addEventListener("change", saveDraft);
+
+formEl.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = document.getElementById("status");
+  const btn = document.getElementById("submitBtn");
+  status.className = "status";
+  status.textContent = "";
+
+  const name = document.getElementById("name");
+  const email = document.getElementById("email");
+  if (!name.value.trim() || !email.value.trim() || !email.checkValidity()) {
+    status.className = "status error";
+    status.textContent = "Please add your name and a valid email at the top of the form.";
+    (name.value.trim() ? email : name).focus();
+    return;
+  }
+
+  if (!SCRIPT_URL || SCRIPT_URL.indexOf("PASTE_") === 0) {
+    status.className = "status error";
+    status.textContent = "This form isn't connected to a spreadsheet yet. Please let the organizers know.";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(collect()).toString()
+    });
+    clearDraft();
+    formEl.classList.add("hidden");
+    document.getElementById("thanks").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    status.className = "status error";
+    status.textContent = "Something went wrong sending your answers. Check your connection and try again. Your answers are still saved here.";
+    btn.disabled = false;
+    btn.textContent = "Submit my worksheet";
+  }
+});
+
+loadDraft();
+</script>
+</body>
+</html>
