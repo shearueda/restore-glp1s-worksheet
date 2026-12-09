@@ -178,9 +178,15 @@
     </div>
   </section>
 
+  <section>
+    <span class="part">Part 2 · Optional</span>
+    <h2>Meet your fellow advocates</h2>
+    <div class="rows" id="advocates"></div>
+    <button type="button" class="add" data-add="advocates">+ Add another advocate</button>
+  </section>
 
   <section>
-    <span class="part">Part 2</span>
+    <span class="part">Part 3</span>
     <h2>My why</h2>
     <div class="field">
       <label for="why_affect">How did the Medi-Cal coverage cut affect me, my family, or my community?</label>
@@ -201,7 +207,7 @@
   </section>
 
   <section>
-    <span class="part">Part 3</span>
+    <span class="part">Part 4</span>
     <h2>What success looks like</h2>
     <div class="field">
       <label for="success_changes">If this campaign wins, what changes for Californians on Medi-Cal?</label>
@@ -226,7 +232,7 @@
   </section>
 
   <section>
-    <span class="part">Part 4</span>
+    <span class="part">Part 5</span>
     <h2>What I'm looking forward to at Lobby Day</h2>
     <div class="field checks" id="activities">
       <label><input type="checkbox" name="activities" value="Capitol tour"> Guided tour of the California State Capitol</label>
@@ -253,7 +259,7 @@
   </section>
 
   <section>
-    <span class="part">Part 5</span>
+    <span class="part">Part 6</span>
     <h2>Looking ahead</h2>
     <div class="rows" id="outreach"></div>
     <button type="button" class="add" data-add="outreach">+ Add another contact</button>
@@ -275,12 +281,22 @@
 
 <script>
 // ===== Setup: paste your Google Apps Script web app URL between the quotes =====
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAo9D2ejHy1QGe0LKukkVPSfxLa6I6rU9HE4vhB1rVl6xi-incpRo3tAAYW644d4erhw/exec";
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 // ==============================================================================
 
 const DRAFT_KEY = "restore-glp1s-worksheet-draft";
 
 const ROW_TYPES = {
+  advocates: {
+    title: "Advocate",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "where", label: "Where in CA" },
+      { key: "connection", label: "Their connection to GLP-1 coverage", wide: true },
+      { key: "contact", label: "Contact (optional)", wide: true }
+    ],
+    start: 3
+  },
   outreach: {
     title: "Contact",
     fields: [
@@ -366,6 +382,7 @@ function collect() {
     data[el.name] = el.value.trim();
   });
   data.activities = [...form.querySelectorAll('input[name="activities"]:checked')].map(c => c.value).join(", ");
+  data.advocates = rowsToText("advocates");
   data.outreach = rowsToText("outreach");
   return data;
 }
@@ -373,7 +390,7 @@ function collect() {
 function saveDraft() {
   try {
     const form = document.getElementById("worksheet");
-    const draft = { fields: {}, checks: [], rows: { outreach: readRows("outreach") } };
+    const draft = { fields: {}, checks: [], rows: { advocates: readRows("advocates"), outreach: readRows("outreach") } };
     form.querySelectorAll("input[name], textarea[name]").forEach(el => {
       if (el.type === "checkbox") { if (el.checked) draft.checks.push(el.value); }
       else draft.fields[el.name] = el.value;
