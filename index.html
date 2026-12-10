@@ -144,12 +144,12 @@
         <input type="email" id="email" name="email" autocomplete="email" required>
       </div>
       <div class="field">
-        <label for="phone">Phone (optional)</label>
+        <label for="phone">Phone</label>
         <input type="tel" id="phone" name="phone" autocomplete="tel">
       </div>
       <div class="field">
-        <label for="location">City or county in California</label>
-        <input type="text" id="location" name="location">
+        <label for="location">Zip code <span class="req">*</span></label>
+        <input type="text" id="location" name="location" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required>
       </div>
     </div>
   </section>
@@ -163,7 +163,7 @@
       <textarea id="why_affect" name="why_affect"></textarea>
     </div>
     <div class="field">
-      <label for="why_possible">What does GLP-1 treatment make possible in my life, or in the life of someone I care about?</label>
+      <label for="why_possible">How does access to GLP-1s improve my life and/or my loved one's life?</label>
       <textarea id="why_possible" name="why_possible"></textarea>
     </div>
     <div class="field">
@@ -207,7 +207,6 @@
       <label><input type="checkbox" name="activities" value="Speaking with reporters"> Speaking with reporters about why restoring GLP-1 coverage matters</label>
       <label><input type="checkbox" name="activities" value="Social media"> Sharing my Lobby Day experience on social media</label>
       <label><input type="checkbox" name="activities" value="Group photo"> Group photo on the Capitol steps</label>
-      <label><input type="checkbox" name="activities" value="Historic sites"> Visiting historic sites like Old Sacramento, Sutter's Fort, or the State Railroad Museum</label>
       <label><input type="checkbox" name="activities" value="Advocate dinner or meetup"> Dinner or meetup with advocates from across California</label>
     </div>
     <div class="field">
@@ -262,7 +261,7 @@ const ROW_TYPES = {
       { key: "why", label: "Why they'd care", wide: true },
       { key: "how", label: "How I'll reach them", wide: true }
     ],
-    start: 5
+    start: 3
   }
 };
 
@@ -397,10 +396,12 @@ formEl.addEventListener("submit", async (e) => {
 
   const name = document.getElementById("name");
   const email = document.getElementById("email");
-  if (!name.value.trim() || !email.value.trim() || !email.checkValidity()) {
+  const zip = document.getElementById("location");
+  const zipOk = /^[0-9]{5}$/.test(zip.value.trim());
+  if (!name.value.trim() || !email.value.trim() || !email.checkValidity() || !zipOk) {
     status.className = "status error";
-    status.textContent = "Please add your name and a valid email at the top of the form.";
-    (name.value.trim() ? email : name).focus();
+    status.textContent = "Please add your name, a valid email, and your 5-digit zip code at the top of the form.";
+    (!name.value.trim() ? name : (!email.value.trim() || !email.checkValidity()) ? email : zip).focus();
     return;
   }
 

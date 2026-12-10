@@ -11,7 +11,7 @@ const COLUMNS = [
   ["name", "Name"],
   ["email", "Email"],
   ["phone", "Phone"],
-  ["location", "City or county"],
+  ["location", "Zip code"],
   ["why_affect", "P1: How the cut affected me"],
   ["why_possible", "P1: What GLP-1s make possible"],
   ["why_30_seconds", "P1: 30 seconds with a legislator"],
