@@ -144,8 +144,8 @@
         <input type="email" id="email" name="email" autocomplete="email" required>
       </div>
       <div class="field">
-        <label for="phone">Phone</label>
-        <input type="tel" id="phone" name="phone" autocomplete="tel">
+        <label for="phone">Phone <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" required>
       </div>
       <div class="field">
         <label for="location">Zip code <span class="req">*</span></label>
@@ -396,12 +396,15 @@ formEl.addEventListener("submit", async (e) => {
 
   const name = document.getElementById("name");
   const email = document.getElementById("email");
+  const phone = document.getElementById("phone");
   const zip = document.getElementById("location");
   const zipOk = /^[0-9]{5}$/.test(zip.value.trim());
-  if (!name.value.trim() || !email.value.trim() || !email.checkValidity() || !zipOk) {
+  const phoneOk = phone.value.replace(/\D/g, "").length >= 10;
+  const emailOk = email.value.trim() && email.checkValidity();
+  if (!name.value.trim() || !emailOk || !phoneOk || !zipOk) {
     status.className = "status error";
-    status.textContent = "Please add your name, a valid email, and your 5-digit zip code at the top of the form.";
-    (!name.value.trim() ? name : (!email.value.trim() || !email.checkValidity()) ? email : zip).focus();
+    status.textContent = "Please add your name, a valid email, your phone number, and your 5-digit zip code at the top of the form.";
+    (!name.value.trim() ? name : !emailOk ? email : !phoneOk ? phone : zip).focus();
     return;
   }
 
