@@ -3,7 +3,7 @@
 A web form for webinar participants. It's hosted on GitHub Pages, and each submission is added as one row in a Google Sheet.
 
 - `index.html`: the form participants fill out
-- `apps-script/Code.gs`: the script that adds submissions to your Google Sheet
+- `apps-script/Code.gs`: the script that adds submissions to your Google Sheet and emails each person their filled-in Advocate Profile (PDF)
 
 ## Setup (about 10 minutes)
 
