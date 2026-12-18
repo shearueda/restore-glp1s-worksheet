@@ -240,6 +240,9 @@ function buildProfileHtml_(p) {
   const td = t => '<td style="border-bottom:1px solid ' + LINE + ';font-size:9.5pt;padding:5pt;vertical-align:top">' + esc_(t) + "</td>";
   const outreachRows = outreach.map(r => "<tr>" + td(r.who) + td(r.why) + td(r.how) + "</tr>").join("");
 
+  const hasSuccess = ["success_worth_it", "success_lobby_day", "success_changes", "success_obstacles", "success_definition"]
+    .some(k => String(p[k] || "").trim());
+
   const pair = (label, key) => '<td style="width:50%;vertical-align:top;padding:0 8pt 7pt 0;border-bottom:1px dashed #D1D5DB">' + q(label) + a(p[key]) + "</td>";
 
   return '<html><head><meta charset="utf-8"><style>@page{size:8.5in 11in;margin:0.45in 0.5in}body{font-family:Arial,sans-serif;color:#1F2937;margin:0}table{border-collapse:collapse;width:100%}</style></head><body>' +
@@ -267,15 +270,15 @@ function buildProfileHtml_(p) {
     q("If I had 30 seconds with a legislator, I would tell them:") +
     '<div style="font-family:Georgia,serif;font-style:italic;font-size:13pt;color:' + NAVY + ';margin-top:3pt">' + ans_(p.why_30_seconds) + "</div>" +
     "</td></tr></table>" + rule +
-    // Success
-    h2("What Success Looks Like") +
+    // Success (left out when the worksheet version has no success questions)
+    (hasSuccess ? h2("What Success Looks Like") +
     "<table>" +
     "<tr>" + pair("Worth my time, win or lose", "success_worth_it") + pair("A successful Lobby Day", "success_lobby_day") + "</tr>" +
     '<tr><td style="height:5pt"></td><td></td></tr>' +
     "<tr>" + pair("What changes for Californians on Medi-Cal if we win", "success_changes") + pair("Challenges and how to get ahead of them", "success_obstacles") + "</tr>" +
     '<tr><td style="height:5pt"></td><td></td></tr>' +
     '<tr><td colspan="2" style="vertical-align:top;padding:0 0 7pt 0;border-bottom:1px dashed #D1D5DB">' + q("Our group's one-sentence definition of success") + a(p.success_definition) + "</td></tr>" +
-    "</table>" + rule +
+    "</table>" + rule : "") +
     // Lobby Day + outreach
     '<table><tr>' +
     '<td style="width:42%;vertical-align:top;padding-right:14pt">' + h2("Lobby Day") + lbl("Interested in") +
