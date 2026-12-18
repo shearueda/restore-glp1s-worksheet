@@ -208,7 +208,7 @@
   </section>
 
   <div class="submit-bar">
-    <button type="submit" id="submitBtn">Submit my worksheet</button>
+    <button type="submit" id="submitBtn">Submit my profile</button>
     <div class="status" id="status" role="status" aria-live="polite"></div>
     <p class="saved-note">Your answers are saved in this browser as you type, so you won't lose them if you close the tab.</p>
   </div>
@@ -217,7 +217,7 @@
 
 <section class="thanks hidden" id="thanks">
   <h2>Thank you!</h2>
-  <p>Your worksheet was submitted. We've emailed you a copy of your Advocate Profile. If you don't see it in a few minutes, check your spam folder.</p>
+  <p>Your profile was submitted. We've emailed you a copy of your Advocate Profile. If you don't see it in a few minutes, check your spam folder.</p>
   <p>We'll be in touch about next steps before our December 15 meeting.</p>
 </section>
 </main>
@@ -407,7 +407,7 @@ formEl.addEventListener("submit", async (e) => {
     status.className = "status error";
     status.textContent = "Something went wrong sending your answers. Check your connection and try again. Your answers are still saved here.";
     btn.disabled = false;
-    btn.textContent = "Submit my worksheet";
+    btn.textContent = "Submit my profile";
   }
 });
 
