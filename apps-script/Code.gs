@@ -120,6 +120,19 @@ function getSheet_() {
 // headers at the end, so older versions of the tab keep working.
 function appendResponse_(sheet, p) {
   const headerMap = headerMap_(sheet);
+
+  // Each outreach contact gets its own columns: "Outreach N: Who / Why they'd care / How I'll reach them".
+  const outreach = parseOutreach_(p.outreach);
+  const outreachCells = {};
+  outreach.forEach((r, i) => {
+    const n = i + 1;
+    [["Who", r.who], ["Why they'd care", r.why], ["How I'll reach them", r.how]].forEach(([label, value]) => {
+      const header = "Outreach " + n + ": " + label;
+      ensureHeader_(sheet, headerMap, header);
+      outreachCells[header] = clean_(value);
+    });
+  });
+
   const width = sheet.getLastColumn();
   const row = new Array(width).fill("");
   COLUMNS.forEach(([key, header]) => {
@@ -127,8 +140,17 @@ function appendResponse_(sheet, p) {
     const col = headerMap[header];
     row[col - 1] = key === "timestamp" ? new Date() : clean_(p[key]);
   });
+  Object.keys(outreachCells).forEach(header => { row[headerMap[header] - 1] = outreachCells[header]; });
   sheet.appendRow(row);
   return sheet.getLastRow();
+}
+
+// Adds a column header at the end if it isn't there yet.
+function ensureHeader_(sheet, headerMap, header) {
+  if (headerMap[header]) return;
+  const col = sheet.getLastColumn() + 1;
+  sheet.getRange(1, col).setValue(header).setFontWeight("bold");
+  headerMap[header] = col;
 }
 
 function headerMap_(sheet) {
