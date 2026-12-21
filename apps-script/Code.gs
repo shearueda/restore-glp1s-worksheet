@@ -256,7 +256,7 @@ function buildProfileHtml_(p) {
 
   let outreach = parseOutreach_(p.outreach);
   while (outreach.length < 5) outreach.push({ who: "", why: "", how: "" });
-  const th = t => '<td style="background:#E3F2EF;color:' + TEAL + ';font-size:8.5pt;font-weight:bold;padding:4pt 5pt">' + t + "</td>";
+  const th = t => '<td style="-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#E3F2EF;color:' + TEAL + ';font-size:8.5pt;font-weight:bold;padding:4pt 5pt">' + t + "</td>";
   const td = t => '<td style="border-bottom:1px solid ' + LINE + ';font-size:9.5pt;padding:5pt;vertical-align:top">' + esc_(t) + "</td>";
   const outreachRows = outreach.map(r => "<tr>" + td(r.who) + td(r.why) + td(r.how) + "</tr>").join("");
 
@@ -265,9 +265,9 @@ function buildProfileHtml_(p) {
 
   const pair = (label, key) => '<td style="width:50%;vertical-align:top;padding:0 8pt 7pt 0;border-bottom:1px dashed #D1D5DB">' + q(label) + a(p[key]) + "</td>";
 
-  return '<html><head><meta charset="utf-8"><style>@page{size:8.5in 11in;margin:0.45in 0.5in}body{font-family:Arial,sans-serif;color:#1F2937;margin:0}table{border-collapse:collapse;width:100%}</style></head><body>' +
+  return '<html><head><meta charset="utf-8"><style>@page{size:8.5in 11in;margin:0.45in 0.5in}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-family:Arial,sans-serif;color:#1F2937;margin:0}table{border-collapse:collapse;width:100%}</style></head><body>' +
     // Header
-    '<table><tr><td style="background:' + NAVY + ';padding:16pt 18pt">' +
+    '<table><tr><td style="-webkit-print-color-adjust:exact;print-color-adjust:exact;background:' + NAVY + ';padding:16pt 18pt">' +
     '<div style="font-size:9pt;font-weight:bold;color:#9FD6CF;letter-spacing:1px">RESTORE GLP-1S</div>' +
     '<div style="font-family:Arial,sans-serif;font-size:24pt;font-weight:bold;color:#FFFFFF;margin-top:2pt">Advocate Profile</div>' +
     '<div style="font-size:10.5pt;font-weight:bold;color:' + AMBER + ';margin-top:3pt">Lobby Day &middot; February 10, 2027 &middot; Sacramento</div>' +
@@ -286,7 +286,7 @@ function buildProfileHtml_(p) {
     '<td style="width:10pt"></td>' +
     '<td style="width:50%;vertical-align:top;border:1px solid ' + LINE + ';padding:7pt 9pt">' + q("How access to GLP-1s improves my life and/or my loved one's life") + a(p.why_possible) + "</td>" +
     "</tr></table>" +
-    '<table style="margin-top:8pt"><tr><td style="background:#FDF1D6;padding:9pt 12pt">' +
+    '<table style="margin-top:8pt"><tr><td style="-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#FDF1D6;padding:9pt 12pt">' +
     q('<span style="font-family:Georgia,serif;font-size:18pt;color:' + AMBER + ';vertical-align:-4pt;margin-right:4pt">&ldquo;</span>If I had 30 seconds with a legislator, I would tell them:') +
     '<div style="font-family:Arial,sans-serif;font-size:12pt;color:' + NAVY + ';margin-top:3pt">' + ans_(p.why_30_seconds) + "</div>" +
     "</td></tr></table>" + rule +
