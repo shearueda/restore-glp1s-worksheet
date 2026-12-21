@@ -243,21 +243,19 @@ function parseOutreach_(text) {
 function buildProfileHtml_(p) {
   const NAVY = "#132A36", TEAL = "#0F766E", AMBER = "#F2B544", MUTED = "#5B6472", LINE = "#E5E7EB";
   const lbl = t => '<div style="font-size:8pt;font-weight:bold;color:' + TEAL + ';text-transform:uppercase;letter-spacing:0.5px">' + t + "</div>";
-  const h2 = t => '<div style="font-family:Georgia,serif;font-size:14pt;font-weight:bold;color:' + NAVY + ';margin:12pt 0 5pt">' + t + "</div>";
+  const h2 = t => '<div style="font-family:Arial,sans-serif;font-size:14pt;font-weight:bold;color:' + NAVY + ';margin:12pt 0 5pt">' + t + "</div>";
   const q = t => '<div style="font-size:9pt;font-weight:bold;color:' + NAVY + '">' + t + "</div>";
   const a = t => '<div style="font-size:10.5pt;color:#1F2937;margin-top:2pt">' + ans_(t) + "</div>";
   const rule = '<div style="border-top:1px solid ' + LINE + ';margin-top:10pt"></div>';
 
   const chosen = String(p.activities || "").split(",").map(s => s.trim()).filter(Boolean);
-  const box = on => '<td style="width:12pt;padding:2pt 0"><div style="width:9pt;height:9pt;border:1.5px solid ' + TEAL +
-    ";background:" + (on ? TEAL : "#FFFFFF") + '"></div></td>';
-  let activityRows = ACTIVITY_OPTIONS.map(([value, label]) =>
-    "<tr>" + box(chosen.indexOf(value) >= 0) + '<td style="font-size:10pt;padding:2pt 0 2pt 5pt">' + label + "</td></tr>").join("");
-  const other = String(p.activities_other || "").trim();
-  activityRows += "<tr>" + box(!!other) + '<td style="font-size:10pt;padding:2pt 0 2pt 5pt">Other' + (other ? ": " + esc_(other) : "") + "</td></tr>";
+  const chosenLabels = ACTIVITY_OPTIONS.filter(([value]) => chosen.indexOf(value) >= 0).map(([, label]) => label);
+  const activityList = chosenLabels.length
+    ? chosenLabels.map(l => '<div style="font-size:10pt;margin-top:2pt">' + esc_(l) + "</div>").join("")
+    : '<div style="font-size:10pt;margin-top:2pt;color:#9CA3AF">None selected</div>';
 
   let outreach = parseOutreach_(p.outreach);
-  while (outreach.length < 3) outreach.push({ who: "", why: "", how: "" });
+  while (outreach.length < 5) outreach.push({ who: "", why: "", how: "" });
   const th = t => '<td style="background:#E3F2EF;color:' + TEAL + ';font-size:8.5pt;font-weight:bold;padding:4pt 5pt">' + t + "</td>";
   const td = t => '<td style="border-bottom:1px solid ' + LINE + ';font-size:9.5pt;padding:5pt;vertical-align:top">' + esc_(t) + "</td>";
   const outreachRows = outreach.map(r => "<tr>" + td(r.who) + td(r.why) + td(r.how) + "</tr>").join("");
@@ -271,7 +269,7 @@ function buildProfileHtml_(p) {
     // Header
     '<table><tr><td style="background:' + NAVY + ';padding:16pt 18pt">' +
     '<div style="font-size:9pt;font-weight:bold;color:#9FD6CF;letter-spacing:1px">RESTORE GLP-1S</div>' +
-    '<div style="font-family:Georgia,serif;font-size:24pt;font-weight:bold;color:#FFFFFF;margin-top:2pt">Advocate Profile</div>' +
+    '<div style="font-family:Arial,sans-serif;font-size:24pt;font-weight:bold;color:#FFFFFF;margin-top:2pt">Advocate Profile</div>' +
     '<div style="font-size:10.5pt;font-weight:bold;color:' + AMBER + ';margin-top:3pt">Lobby Day &middot; February 10, 2027 &middot; Sacramento</div>' +
     "</td></tr></table>" +
     // Contact
@@ -289,8 +287,8 @@ function buildProfileHtml_(p) {
     '<td style="width:50%;vertical-align:top;border:1px solid ' + LINE + ';padding:7pt 9pt">' + q("How access to GLP-1s improves my life and/or my loved one's life") + a(p.why_possible) + "</td>" +
     "</tr></table>" +
     '<table style="margin-top:8pt"><tr><td style="background:#FDF1D6;padding:9pt 12pt">' +
-    q("If I had 30 seconds with a legislator, I would tell them:") +
-    '<div style="font-family:Georgia,serif;font-style:italic;font-size:13pt;color:' + NAVY + ';margin-top:3pt">' + ans_(p.why_30_seconds) + "</div>" +
+    q('<span style="font-family:Georgia,serif;font-size:18pt;color:' + AMBER + ';vertical-align:-4pt;margin-right:4pt">&ldquo;</span>If I had 30 seconds with a legislator, I would tell them:') +
+    '<div style="font-family:Arial,sans-serif;font-size:12pt;color:' + NAVY + ';margin-top:3pt">' + ans_(p.why_30_seconds) + "</div>" +
     "</td></tr></table>" + rule +
     // Success (left out when the worksheet version has no success questions)
     (hasSuccess ? h2("What Success Looks Like") +
@@ -304,7 +302,8 @@ function buildProfileHtml_(p) {
     // Lobby Day + outreach
     '<table><tr>' +
     '<td style="width:42%;vertical-align:top;padding-right:14pt">' + h2("Lobby Day") + lbl("Interested in") +
-    '<table style="width:auto;margin-top:3pt">' + activityRows + "</table>" +
+    activityList +
+    '<div style="margin-top:7pt">' + q("Other Activities") + a(p.activities_other) + "</div>" +
     '<div style="margin-top:7pt">' + q("Looking forward to most") + a(p.looking_forward) + "</div>" +
     '<div style="margin-top:6pt">' + q("Needs to attend") + a(p.attendance_needs) + "</div></td>" +
     '<td style="width:58%;vertical-align:top">' + h2("Outreach Plan") +
